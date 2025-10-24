@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Using Python for EFA: A Quick Tutorial - Ahmed Azeez Hasan">
+  <meta name="keywords" content="Python, EFA, exploratory factor analysis, data analysis">
+  <meta property="og:title" content="Using Python for EFA: A Quick Tutorial">
+  <meta property="og:description" content="Explore Exploratory Factor Analysis using Python libraries like scikit-learn and factor-analyzer.">
+  <meta property="og:type" content="article">
+  <title>Using Python for EFA: A Quick Tutorial - Ahmed Azeez Hasan</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  
+  <header>
+    <nav>
+      <div class="logo">Ahmed Azeez</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../thesis.html">Thesis</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <a href="../blog.html">Blog</a>
+      <span>/</span>
+      <span>Using Python for EFA</span>
+    </div>
+
+    <article class="post">
+      <!-- Post Header -->
+      <header class="mb-8">
+        <h1 class="text-4xl font-bold mb-4">Using Python for EFA: A Quick Tutorial</h1>
+        <div class="post-meta">
+          <p><strong>Published:</strong> December 28, 2024</p>
+          <p><strong>Author:</strong> Ahmed Azeez Hasan</p>
+          <p><strong>Tags:</strong> <span class="card-tag">Python</span> <span class="card-tag">EFA</span> <span class="card-tag">Data Analysis</span></p>
+        </div>
+      </header>
+
+      <!-- Table of Contents -->
+      <div class="toc">
+        <h3>Table of Contents</h3>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#setup">Setting Up Your Environment</a></li>
+          <li><a href="#data-preparation">Data Preparation</a></li>
+          <li><a href="#efa-analysis">Conducting EFA</a></li>
+          <li><a href="#interpretation">Interpreting Results</a></li>
+          <li><a href="#visualization">Visualization</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </div>
+
+      <!-- Post Content -->
+      <div class="post-content">
+        <h2 id="introduction">Introduction</h2>
+        <p>
+          Exploratory Factor Analysis (EFA) is a fundamental technique in questionnaire development and scale validation. While R has traditionally been the go-to language for statistical analysis, Python has become increasingly powerful for data analysis and factor analysis.
+        </p>
+        <p>
+          In this tutorial, I'll show you how to conduct EFA in Python using popular libraries like scikit-learn and factor-analyzer. Whether you're developing a new questionnaire or validating an existing one, this guide will walk you through the process step by step.
+        </p>
+
+        <h2 id="setup">Setting Up Your Environment</h2>
+        <p>First, install the necessary libraries:</p>
+
+        <pre><code class="language-bash">pip install pandas numpy scikit-learn factor-analyzer matplotlib seaborn</code></pre>
+
+        <p>Then import them in your Python script:</p>
+
+        <pre><code class="language-python">import pandas as pd
+import numpy as np
+from factor_analyzer import FactorAnalyzer
+from factor_analyzer.factor_analyzer import calculate_bartlett_sphericity
+from factor_analyzer.factor_analyzer import calculate_kmo
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import seaborn as sns</code></pre>
+
+        <h2 id="data-preparation">Data Preparation</h2>
+        <p>
+          Before conducting EFA, you need to prepare your data. Let's assume you have a CSV file with questionnaire responses:
+        </p>
+
+        <pre><code class="language-python"># Load your data
+data = pd.read_csv('questionnaire_responses.csv')
+
+# Display basic information
+print(data.head())
+print(data.describe())
+
+# Check for missing values
+print(data.isnull().sum())
+
+# Remove rows with missing values (or use imputation)
+data = data.dropna()
+
+# Standardize the data (important for EFA)
+scaler = StandardScaler()
+data_scaled = scaler.fit_transform(data)
+data_scaled = pd.DataFrame(data_scaled, columns=data.columns)</code></pre>
+
+        <h2 id="efa-analysis">Conducting EFA</h2>
+        <p>
+          Before running EFA, it's important to check whether your data is suitable for factor analysis using the Kaiser-Meyer-Olkin (KMO) test and Bartlett's test of sphericity:
+        </p>
+
+        <pre><code class="language-python"># KMO Test
+kmo_all, kmo_model = calculate_kmo(data_scaled)
+print(f"KMO Score: {kmo_model:.3f}")
+# Values > 0.6 are considered adequate for EFA
+
+# Bartlett's Test of Sphericity
+chi_square_value, p_value = calculate_bartlett_sphericity(data_scaled)
+print(f"Bartlett's Test p-value: {p_value:.3e}")
+# p-value < 0.05 indicates correlations are significant</code></pre>
+
+        <p>Now, let's conduct the EFA:</p>
+
+        <pre><code class="language-python"># Create FactorAnalyzer object
+# n_factors: number of factors to extract
+# rotation: type of rotation (e.g., 'varimax', 'promax')
+fa = FactorAnalyzer(n_factors=3, rotation='varimax')
+
+# Fit the model
+fa.fit(data_scaled)
+
+# Get factor loadings
+loadings = fa.loadings_
+loadings_df = pd.DataFrame(
+    loadings,
+    columns=[f'Factor {i+1}' for i in range(loadings.shape[1])],
+    index=data.columns
+)
+
+print(loadings_df)
+
+# Get variance explained
+variance = fa.get_factor_variance()
+print(f"Variance explained: {variance[1]}")
+print(f"Cumulative variance: {variance[2]}")</code></pre>
+
+        <h2 id="interpretation">Interpreting Results</h2>
+        <p>
+          When interpreting EFA results, focus on:
+        </p>
+        <ul>
+          <li><strong>Factor loadings</strong>: Values > 0.40 are generally considered significant</li>
+          <li><strong>Variance explained</strong>: Aim for 60-70% cumulative variance explained</li>
+          <li><strong>Scree plot</strong>: Visual representation of variance explained by each factor</li>
+          <li><strong>Item communalities</strong>: How much of each item's variance is explained by the factors</li>
+        </ul>
+
+        <pre><code class="language-python"># Get communalities
+communalities = fa.get_communalities()
+communalities_df = pd.DataFrame(
+    communalities,
+    columns=['Communality'],
+    index=data.columns
+)
+print(communalities_df)
+
+# Identify items with low communalities (< 0.4)
+low_communalities = communalities_df[communalities_df['Communality'] < 0.4]
+print("Items with low communalities:")
+print(low_communalities)</code></pre>
+
+        <h2 id="visualization">Visualization</h2>
+        <p>
+          Visualizing your EFA results helps with interpretation:
+        </p>
+
+        <pre><code class="language-python"># Create a heatmap of factor loadings
+plt.figure(figsize=(10, 8))
+sns.heatmap(loadings_df, annot=True, cmap='coolwarm', center=0, 
+            cbar_kws={'label': 'Loading'})
+plt.title('Factor Loadings Heatmap')
+plt.tight_layout()
+plt.show()
+
+# Scree plot
+plt.figure(figsize=(8, 6))
+plt.plot(range(1, len(variance[1])+1), variance[1], 'bo-')
+plt.xlabel('Factor Number')
+plt.ylabel('Variance Explained')
+plt.title('Scree Plot')
+plt.grid(True, alpha=0.3)
+plt.show()
+
+# Cumulative variance plot
+plt.figure(figsize=(8, 6))
+plt.plot(range(1, len(variance[2])+1), variance[2], 'ro-')
+plt.axhline(y=0.7, color='g', linestyle='--', label='70% threshold')
+plt.xlabel('Number of Factors')
+plt.ylabel('Cumulative Variance Explained')
+plt.title('Cumulative Variance Explained')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()</code></pre>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>
+          Python provides excellent tools for conducting EFA. The factor-analyzer library makes it straightforward to perform factor analysis, while scikit-learn and visualization libraries help with data preparation and interpretation.
+        </p>
+        <p>
+          Remember that EFA is an exploratory technique—use it to understand the structure of your data and generate hypotheses. Follow up with confirmatory factor analysis (CFA) to test your findings with a new sample.
+        </p>
+
+        <div class="callout success">
+          <h3>Key Takeaways</h3>
+          <ul>
+            <li>Python's factor-analyzer library makes EFA implementation straightforward</li>
+            <li>Always check data suitability with KMO and Bartlett's tests</li>
+            <li>Examine factor loadings, communalities, and variance explained</li>
+            <li>Visualize results to better understand factor structure</li>
+            <li>Use EFA exploratively, followed by CFA for confirmation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Share Bar -->
+      <div class="mt-8 pt-8 border-t border-gray-300">
+        <h3 class="font-bold mb-4">Share This Article</h3>
+        <div class="flex gap-2">
+          <button onclick="copyLink()" class="btn btn-secondary text-sm">🔗 Copy Link</button>
+          <a href="https://twitter.com/intent/tweet?url=https://ahmedazeez.dev/posts/2024-12-28-python-efa.html&text=Using%20Python%20for%20EFA%20by%20Ahmed%20Azeez" target="_blank" class="btn btn-secondary text-sm">𝕏 Tweet</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://ahmedazeez.dev/posts/2024-12-28-python-efa.html" target="_blank" class="btn btn-secondary text-sm">💼 Share on LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Author Bio -->
+      <div class="card mt-8">
+        <div class="flex gap-4">
+          <div class="flex-shrink-0">
+            <img src="../assets/images/headshot.jpg" alt="Ahmed Azeez Hasan" class="w-16 h-16 rounded-full" style="object-fit: cover;">
+          </div>
+          <div class="flex-1">
+            <h3 class="font-bold">Ahmed Azeez Hasan</h3>
+            <p class="text-sm text-gray-600">PhD Candidate in Public Health at Universiti Sains Malaysia. Passionate about structural equation modeling, questionnaire development, and community-based research.</p>
+            <a href="../about.html" class="text-blue-600 hover:underline text-sm">Learn more about Ahmed →</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Related Posts -->
+    <section class="mt-12">
+      <h2 class="text-3xl font-bold mb-6">Related Articles</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3><a href="2025-01-07-efacfa-sem.html" class="text-blue-600 hover:underline">How I Learned SEM: A 30-Minute Presentation</a></h3>
+          <p class="text-sm text-gray-600 mb-2">January 7, 2025</p>
+          <p class="text-sm">A quick introduction to Structural Equation Modeling for researchers.</p>
+        </article>
+        <article class="card">
+          <h3><a href="2024-11-18-cfa-guide.html" class="text-blue-600 hover:underline">Confirmatory Factor Analysis: A Practical Guide</a></h3>
+          <p class="text-sm text-gray-600 mb-2">November 18, 2024</p>
+          <p class="text-sm">Step-by-step guide to conducting CFA in R using lavaan package.</p>
+        </article>
+        <article class="card">
+          <h3><a href="2024-12-15-questionnaire-design.html" class="text-blue-600 hover:underline">Designing Questionnaires for Community Surveillance</a></h3>
+          <p class="text-sm text-gray-600 mb-2">December 15, 2024</p>
+          <p class="text-sm">Best practices for developing valid and reliable questionnaires.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Ahmed Azeez Hasan. All rights reserved.</p>
+      <p class="text-sm mt-2">Built with HTML, CSS, and vanilla JavaScript | Deployed on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('Link copied to clipboard!');
+      }).catch(() => {
+        alert('Failed to copy link');
+      });
+    }
+  </script>
+</body>
+</html>
+

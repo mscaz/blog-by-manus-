@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Ahmed Azeez Hasan - Public Health Researcher">
+  <meta name="keywords" content="contact, email, collaboration, inquiry">
+  <meta property="og:title" content="Contact - Ahmed Azeez Hasan">
+  <meta property="og:description" content="Get in touch with Ahmed Azeez Hasan for research collaborations, consultations, or inquiries.">
+  <meta property="og:type" content="website">
+  <title>Contact - Ahmed Azeez Hasan</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  
+  <header>
+    <nav>
+      <div class="logo">Ahmed Azeez</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="thesis.html">Thesis</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Contact</span>
+    </div>
+
+    <!-- Page Header -->
+    <section class="mb-12">
+      <h1 class="text-4xl font-bold mb-4">Get in Touch</h1>
+      <p class="text-lg text-gray-600">I'd love to hear from you! Whether you have questions about my research, want to collaborate, or just want to chat about public health and methodology.</p>
+    </section>
+
+    <!-- Contact Content -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <!-- Contact Info -->
+      <div class="md:col-span-1">
+        <div class="space-y-6">
+          <!-- Email -->
+          <div class="card">
+            <h3 class="text-xl font-bold mb-2">📧 Email</h3>
+            <p class="text-gray-600 mb-3">For general inquiries and collaboration proposals:</p>
+            <a href="mailto:ahmed.azeez@usm.my" class="text-blue-600 font-semibold hover:underline">ahmed.azeez@usm.my</a>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="card">
+            <h3 class="text-xl font-bold mb-2">💼 LinkedIn</h3>
+            <p class="text-gray-600 mb-3">Connect with me on LinkedIn for professional updates:</p>
+            <a href="https://linkedin.com/in/ahmedazeez" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">linkedin.com/in/ahmedazeez</a>
+          </div>
+
+          <!-- Location & Timezone -->
+          <div class="card">
+            <h3 class="text-xl font-bold mb-2">🌍 Location</h3>
+            <p class="text-gray-600 mb-2"><strong>City:</strong> Kelantan, Malaysia</p>
+            <p class="text-gray-600"><strong>Timezone:</strong> GMT+8 (Malaysia Standard Time)</p>
+            <p class="text-sm text-gray-500 mt-2">Best times to reach me: 9 AM - 5 PM GMT+8, Monday to Friday</p>
+          </div>
+
+          <!-- Response Time -->
+          <div class="callout info">
+            <h3 class="font-bold mb-2">Response Time</h3>
+            <p class="text-sm">I aim to respond to all inquiries within 2-3 business days. For urgent matters, please mention it in your message.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="md:col-span-2">
+        <div class="card">
+          <h2 class="text-2xl font-bold mb-6">Send Me a Message</h2>
+          <form id="contact-form" onsubmit="handleContactForm(event)">
+            <!-- Name -->
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                required 
+                placeholder="Your full name"
+                aria-required="true"
+              >
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required 
+                placeholder="your.email@example.com"
+                aria-required="true"
+              >
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <input 
+                type="text" 
+                id="subject" 
+                name="subject" 
+                required 
+                placeholder="What is this about?"
+                aria-required="true"
+              >
+            </div>
+
+            <!-- Message Type -->
+            <div class="form-group">
+              <label for="type">Message Type *</label>
+              <select id="type" name="type" required aria-required="true">
+                <option value="">-- Select a type --</option>
+                <option value="collaboration">Research Collaboration</option>
+                <option value="consultation">Consultation Request</option>
+                <option value="question">Question about Research</option>
+                <option value="feedback">Feedback or Suggestion</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea 
+                id="message" 
+                name="message" 
+                required 
+                placeholder="Your message here..."
+                aria-required="true"
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-full">Send Message</button>
+            <p class="text-sm text-gray-500 mt-3">* Required fields. Your message will be sent via email.</p>
+          </form>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="card mt-6">
+          <h3 class="text-lg font-bold mb-4">What I'm Looking For</h3>
+          <ul class="space-y-2 text-gray-700">
+            <li><strong>✓ Research Collaborations:</strong> Joint projects on community-based surveillance, questionnaire development, or SEM applications.</li>
+            <li><strong>✓ Consultations:</strong> Advice on research methodology, statistical analysis, or survey design.</li>
+            <li><strong>✓ Speaking Engagements:</strong> Presentations on EFA/CFA/SEM, questionnaire development, or public health research methods.</li>
+            <li><strong>✓ Mentoring:</strong> Guidance for students and early-career researchers in public health and biostatistics.</li>
+            <li><strong>✓ Feedback:</strong> Comments on my research, blog posts, or suggestions for improvement.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="mb-12">
+      <h2 class="text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="card cursor-pointer">
+          <summary class="font-bold text-lg">How can I collaborate with you on research?</summary>
+          <p class="mt-4 text-gray-700">I'm open to collaborations in community-based surveillance, questionnaire development, and structural equation modeling. Please send me an email with details about your project, and we can discuss potential synergies.</p>
+        </details>
+
+        <details class="card cursor-pointer">
+          <summary class="font-bold text-lg">Do you offer statistical consulting services?</summary>
+          <p class="mt-4 text-gray-700">Yes, I provide consulting on research methodology, statistical analysis, and survey design. Contact me to discuss your specific needs and availability.</p>
+        </details>
+
+        <details class="card cursor-pointer">
+          <summary class="font-bold text-lg">Can I cite your unpublished work?</summary>
+          <p class="mt-4 text-gray-700">For unpublished manuscripts or preprints, please contact me first for permission and to ensure you have the most recent version. I'm happy to share working papers with researchers.</p>
+        </details>
+
+        <details class="card cursor-pointer">
+          <summary class="font-bold text-lg">How long does it take to get a response?</summary>
+          <p class="mt-4 text-gray-700">I aim to respond to all inquiries within 2-3 business days. During busy periods (e.g., conference submissions, exam periods), it may take slightly longer. For urgent matters, please mark it as such in your message.</p>
+        </details>
+
+        <details class="card cursor-pointer">
+          <summary class="font-bold text-lg">Are you available for remote meetings?</summary>
+          <p class="mt-4 text-gray-700">Yes, I'm happy to schedule video calls via Zoom, Teams, or other platforms. Please suggest a few time slots that work for you (in GMT+8 or your timezone), and I'll confirm availability.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="callout success text-center">
+      <h2 class="text-2xl font-bold mb-4">Ready to Connect?</h2>
+      <p class="mb-6">Whether you have a specific question or just want to say hello, I'm here to help. Looking forward to hearing from you!</p>
+      <a href="#contact-form" class="btn btn-primary">Scroll to Form</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Ahmed Azeez Hasan. All rights reserved.</p>
+      <p class="text-sm mt-2">Built with HTML, CSS, and vanilla JavaScript | Deployed on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function handleContactForm(event) {
+      event.preventDefault();
+      
+      // Validate form
+      if (!validateForm('contact-form')) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      
+      // Get form data
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const type = document.getElementById('type').value;
+      const message = document.getElementById('message').value;
+      
+      // Create mailto link
+      const mailtoLink = `mailto:ahmed.azeez@usm.my?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nType: ${type}\n\nMessage:\n${message}`)}`;
+      
+      // Open mailto
+      window.location.href = mailtoLink;
+      
+      // Reset form
+      document.getElementById('contact-form').reset();
+      alert('Thank you for your message! Your email client should open now. If it doesn\'t, please copy the message and send it manually to ahmed.azeez@usm.my');
+    }
+  </script>
+</body>
+</html>
+

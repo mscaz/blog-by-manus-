@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How I Learned SEM: A 30-Minute Presentation - Ahmed Azeez Hasan">
+  <meta name="keywords" content="SEM, structural equation modeling, statistics, tutorial">
+  <meta property="og:title" content="How I Learned SEM: A 30-Minute Presentation">
+  <meta property="og:description" content="A quick introduction to Structural Equation Modeling for researchers new to multivariate analysis.">
+  <meta property="og:type" content="article">
+  <title>How I Learned SEM: A 30-Minute Presentation - Ahmed Azeez Hasan</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  
+  <header>
+    <nav>
+      <div class="logo">Ahmed Azeez</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../thesis.html">Thesis</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <a href="../blog.html">Blog</a>
+      <span>/</span>
+      <span>How I Learned SEM</span>
+    </div>
+
+    <article class="post">
+      <!-- Post Header -->
+      <header class="mb-8">
+        <h1 class="text-4xl font-bold mb-4">How I Learned SEM: A 30-Minute Presentation</h1>
+        <div class="post-meta">
+          <p><strong>Published:</strong> January 7, 2025</p>
+          <p><strong>Author:</strong> Ahmed Azeez Hasan</p>
+          <p><strong>Tags:</strong> <span class="card-tag">SEM</span> <span class="card-tag">Statistics</span> <span class="card-tag">Tutorial</span></p>
+        </div>
+      </header>
+
+      <!-- Table of Contents -->
+      <div class="toc">
+        <h3>Table of Contents</h3>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#what-is-sem">What is Structural Equation Modeling?</a></li>
+          <li><a href="#components">Key Components of SEM</a></li>
+          <li><a href="#path-diagrams">Understanding Path Diagrams</a></li>
+          <li><a href="#model-fit">Model Fit Indices</a></li>
+          <li><a href="#practical-example">Practical Example in R</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </div>
+
+      <!-- Post Content -->
+      <div class="post-content">
+        <h2 id="introduction">Introduction</h2>
+        <p>
+          Structural Equation Modeling (SEM) is one of the most powerful statistical techniques available to researchers, yet it remains intimidating to many. When I first encountered SEM in my graduate studies, I felt overwhelmed by the complexity. However, I discovered that breaking it down into manageable pieces makes it much more approachable.
+        </p>
+        <p>
+          In this article, I'll share what I learned about SEM in a way that's accessible to researchers new to the method. Whether you're considering SEM for your own research or just curious about what it is, I hope this 30-minute read will demystify the approach.
+        </p>
+
+        <h2 id="what-is-sem">What is Structural Equation Modeling?</h2>
+        <p>
+          At its core, SEM is a statistical technique that allows you to test complex relationships between variables. Unlike simple regression, which examines one relationship at a time, SEM lets you model multiple relationships simultaneously, including indirect effects and latent variables.
+        </p>
+        <p>
+          Think of SEM as a combination of two approaches: factor analysis (for understanding latent variables) and regression (for testing relationships). This combination makes SEM particularly useful for testing theoretical models in social and health sciences.
+        </p>
+
+        <h2 id="components">Key Components of SEM</h2>
+        <p>Every SEM model consists of two main parts:</p>
+
+        <h3>1. Measurement Model</h3>
+        <p>
+          The measurement model specifies how observed variables (your questionnaire items) relate to latent variables (the underlying constructs you're trying to measure). This is essentially confirmatory factor analysis.
+        </p>
+
+        <h3>2. Structural Model</h3>
+        <p>
+          The structural model specifies the relationships between latent variables. This is where you test your theoretical predictions about how constructs influence each other.
+        </p>
+
+        <h2 id="path-diagrams">Understanding Path Diagrams</h2>
+        <p>
+          Path diagrams are visual representations of SEM models. They use simple symbols to show relationships:
+        </p>
+        <ul>
+          <li><strong>Rectangles</strong> represent observed variables (measured items)</li>
+          <li><strong>Circles/Ovals</strong> represent latent variables (unobserved constructs)</li>
+          <li><strong>Single-headed arrows</strong> represent directional relationships (regression paths)</li>
+          <li><strong>Double-headed arrows</strong> represent correlations or covariances</li>
+        </ul>
+
+        <h2 id="model-fit">Model Fit Indices</h2>
+        <p>
+          After fitting an SEM model, you need to evaluate how well your model fits the data. Several indices help with this:
+        </p>
+        <ul>
+          <li><strong>Chi-square (χ²)</strong>: Tests if your model perfectly fits the data (lower is better, p > .05 is ideal)</li>
+          <li><strong>CFI (Comparative Fit Index)</strong>: Compares your model to a baseline (values > .95 indicate good fit)</li>
+          <li><strong>RMSEA (Root Mean Square Error of Approximation)</strong>: Measures discrepancy per degree of freedom (values < .08 indicate acceptable fit)</li>
+          <li><strong>SRMR (Standardized Root Mean Square Residual)</strong>: Average standardized residual (values < .08 indicate good fit)</li>
+        </ul>
+
+        <h2 id="practical-example">Practical Example in R</h2>
+        <p>
+          Let me show you a simple SEM example using R and the <code>lavaan</code> package. Suppose we want to test whether knowledge and attitudes predict surveillance participation:
+        </p>
+
+        <pre><code class="language-r"># Install and load lavaan
+# install.packages("lavaan")
+library(lavaan)
+
+# Define the model
+model <- '
+  # Measurement model
+  Knowledge =~ know_1 + know_2 + know_3
+  Attitudes =~ att_1 + att_2 + att_3
+  Participation =~ part_1 + part_2 + part_3
+  
+  # Structural model
+  Participation ~ Knowledge + Attitudes
+'
+
+# Fit the model
+fit <- sem(model, data = mydata)
+
+# View results
+summary(fit, fit.measures = TRUE, standardized = TRUE)</code></pre>
+
+        <p>
+          This simple model specifies three latent variables (Knowledge, Attitudes, Participation), each measured by three observed items. The structural model then tests whether Knowledge and Attitudes predict Participation.
+        </p>
+
+        <h3>Interpreting the Output</h3>
+        <p>
+          The output will show you:
+        </p>
+        <ul>
+          <li><strong>Factor loadings</strong>: How well each item measures its latent variable</li>
+          <li><strong>Regression coefficients</strong>: The strength and direction of relationships between constructs</li>
+          <li><strong>Fit indices</strong>: How well your model fits the data</li>
+          <li><strong>R-squared values</strong>: How much variance in outcomes is explained by predictors</li>
+        </ul>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>
+          SEM is a powerful tool for testing complex theoretical models. While it may seem intimidating at first, breaking it down into its components—measurement model and structural model—makes it much more manageable. Start with simple models, understand the basics of path diagrams and fit indices, and gradually build to more complex applications.
+        </p>
+        <p>
+          The key to learning SEM is practice. Try fitting models to your own data, compare different model specifications, and always interpret results in the context of your theory and research questions.
+        </p>
+
+        <div class="callout success">
+          <h3>Key Takeaways</h3>
+          <ul>
+            <li>SEM combines factor analysis and regression to test complex relationships</li>
+            <li>Every SEM model has a measurement component and a structural component</li>
+            <li>Path diagrams provide a visual representation of your theoretical model</li>
+            <li>Multiple fit indices help evaluate how well your model fits the data</li>
+            <li>R packages like lavaan make SEM implementation straightforward</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Share Bar -->
+      <div class="mt-8 pt-8 border-t border-gray-300">
+        <h3 class="font-bold mb-4">Share This Article</h3>
+        <div class="flex gap-2">
+          <button onclick="copyLink()" class="btn btn-secondary text-sm">🔗 Copy Link</button>
+          <a href="https://twitter.com/intent/tweet?url=https://ahmedazeez.dev/posts/2025-01-07-efacfa-sem.html&text=How%20I%20Learned%20SEM%20by%20Ahmed%20Azeez" target="_blank" class="btn btn-secondary text-sm">𝕏 Tweet</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://ahmedazeez.dev/posts/2025-01-07-efacfa-sem.html" target="_blank" class="btn btn-secondary text-sm">💼 Share on LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Author Bio -->
+      <div class="card mt-8">
+        <div class="flex gap-4">
+          <div class="flex-shrink-0">
+            <img src="../assets/images/headshot.jpg" alt="Ahmed Azeez Hasan" class="w-16 h-16 rounded-full" style="object-fit: cover;">
+          </div>
+          <div class="flex-1">
+            <h3 class="font-bold">Ahmed Azeez Hasan</h3>
+            <p class="text-sm text-gray-600">PhD Candidate in Public Health at Universiti Sains Malaysia. Passionate about structural equation modeling, questionnaire development, and community-based research.</p>
+            <a href="../about.html" class="text-blue-600 hover:underline text-sm">Learn more about Ahmed →</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Related Posts -->
+    <section class="mt-12">
+      <h2 class="text-3xl font-bold mb-6">Related Articles</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3><a href="2024-11-18-cfa-guide.html" class="text-blue-600 hover:underline">Confirmatory Factor Analysis: A Practical Guide</a></h3>
+          <p class="text-sm text-gray-600 mb-2">November 18, 2024</p>
+          <p class="text-sm">Step-by-step guide to conducting CFA in R using lavaan package.</p>
+        </article>
+        <article class="card">
+          <h3><a href="2024-12-28-python-efa.html" class="text-blue-600 hover:underline">Using Python for EFA: A Quick Tutorial</a></h3>
+          <p class="text-sm text-gray-600 mb-2">December 28, 2024</p>
+          <p class="text-sm">Explore Exploratory Factor Analysis using Python libraries.</p>
+        </article>
+        <article class="card">
+          <h3><a href="2024-12-15-questionnaire-design.html" class="text-blue-600 hover:underline">Designing Questionnaires for Community Surveillance</a></h3>
+          <p class="text-sm text-gray-600 mb-2">December 15, 2024</p>
+          <p class="text-sm">Best practices for developing valid and reliable questionnaires.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Ahmed Azeez Hasan. All rights reserved.</p>
+      <p class="text-sm mt-2">Built with HTML, CSS, and vanilla JavaScript | Deployed on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('Link copied to clipboard!');
+      }).catch(() => {
+        alert('Failed to copy link');
+      });
+    }
+  </script>
+</body>
+</html>
+

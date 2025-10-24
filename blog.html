@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog - Ahmed Azeez Hasan | Articles on Public Health, SEM, and Research Methods">
+  <meta name="keywords" content="blog, articles, public health, SEM, research methods, tutorials">
+  <meta property="og:title" content="Blog - Ahmed Azeez Hasan">
+  <meta property="og:description" content="Read articles on public health research, statistical methods, and questionnaire development.">
+  <meta property="og:type" content="website">
+  <title>Blog - Ahmed Azeez Hasan</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  
+  <header>
+    <nav>
+      <div class="logo">Ahmed Azeez</div>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="thesis.html">Thesis</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Blog</span>
+    </div>
+
+    <!-- Page Header -->
+    <section class="mb-12">
+      <h1 class="text-4xl font-bold mb-4">Blog</h1>
+      <p class="text-lg text-gray-600">Articles on public health research, statistical methods, questionnaire development, and more.</p>
+    </section>
+
+    <!-- Blog Posts -->
+    <section id="blog-posts" class="space-y-6 mb-12">
+      <!-- Blog posts will be inserted here by JavaScript -->
+    </section>
+
+    <!-- Load More Button -->
+    <div class="text-center mb-12">
+      <button id="load-more-btn" onclick="loadMorePosts()" class="btn btn-outline">Load More Posts</button>
+      <p id="no-more-posts" class="text-gray-600 mt-4" style="display: none;">No more posts to load.</p>
+    </div>
+
+    <!-- Subscribe Section -->
+    <section class="callout info">
+      <h2 class="text-2xl font-bold mb-4">📧 Subscribe to Updates</h2>
+      <p class="mb-6">Get notified when I publish new articles on research methods, public health, and statistical analysis.</p>
+      <form onsubmit="handleSubscribe(event)" class="flex gap-2 flex-col md:flex-row">
+        <input 
+          type="email" 
+          placeholder="Enter your email" 
+          required
+          class="flex-1 px-4 py-2 border rounded"
+        >
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p class="text-sm text-gray-600 mt-3">I respect your privacy. No spam, unsubscribe anytime.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Ahmed Azeez Hasan. All rights reserved.</p>
+      <p class="text-sm mt-2">Built with HTML, CSS, and vanilla JavaScript | Deployed on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Blog posts data
+    const blogPosts = [
+      {
+        id: 1,
+        title: "How I Learned SEM: A 30-Minute Presentation",
+        date: "January 7, 2025",
+        tags: ["SEM", "Statistics", "Tutorial"],
+        excerpt: "A quick introduction to Structural Equation Modeling for researchers new to multivariate analysis. Learn the basics of path diagrams, measurement models, and model fit indices.",
+        slug: "2025-01-07-efacfa-sem"
+      },
+      {
+        id: 2,
+        title: "Using Python for EFA: A Quick Tutorial",
+        date: "December 28, 2024",
+        tags: ["Python", "EFA", "Data Analysis"],
+        excerpt: "Explore Exploratory Factor Analysis using Python libraries like scikit-learn and factor-analyzer. Includes practical code examples and interpretation tips.",
+        slug: "2024-12-28-python-efa"
+      },
+      {
+        id: 3,
+        title: "Designing Questionnaires for Community Surveillance",
+        date: "December 15, 2024",
+        tags: ["Research", "Questionnaire", "Methodology"],
+        excerpt: "Best practices for developing valid and reliable questionnaires in community-based surveillance. Covers item generation, cognitive testing, and validation strategies.",
+        slug: "2024-12-15-questionnaire-design"
+      },
+      {
+        id: 4,
+        title: "Understanding the Health Belief Model in Public Health",
+        date: "December 1, 2024",
+        tags: ["Theory", "Public Health", "Behavior"],
+        excerpt: "A comprehensive guide to the Health Belief Model and how it's applied in public health research. Includes practical examples from surveillance studies.",
+        slug: "2024-12-01-health-belief-model"
+      },
+      {
+        id: 5,
+        title: "Confirmatory Factor Analysis: A Practical Guide",
+        date: "November 18, 2024",
+        tags: ["CFA", "Statistics", "R"],
+        excerpt: "Step-by-step guide to conducting CFA in R using lavaan package. Learn about model specification, fit indices, and interpretation of results.",
+        slug: "2024-11-18-cfa-guide"
+      },
+      {
+        id: 6,
+        title: "Community Engagement in Surveillance: Lessons from Kelantan",
+        date: "November 5, 2024",
+        tags: ["Community", "Surveillance", "Case Study"],
+        excerpt: "Reflections on community engagement strategies in disease surveillance based on my fieldwork in Kelantan, Malaysia.",
+        slug: "2024-11-05-community-engagement"
+      }
+    ];
+
+    const postsPerPage = 3;
+    let currentPage = 1;
+
+    // Render blog posts
+    function renderBlogPosts(page = 1) {
+      const container = document.getElementById('blog-posts');
+      const startIndex = (page - 1) * postsPerPage;
+      const endIndex = startIndex + postsPerPage;
+      const postsToShow = blogPosts.slice(startIndex, endIndex);
+
+      const html = postsToShow.map(post => `
+        <article class="card">
+          <div class="flex justify-between items-start mb-2">
+            <h2 class="text-2xl font-bold flex-1"><a href="posts/${post.slug}.html" class="text-blue-600 hover:underline">${post.title}</a></h2>
+          </div>
+          <p class="text-sm text-gray-600 mb-3">${post.date}</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${post.tags.map(tag => `<span class="card-tag">${tag}</span>`).join('')}
+          </div>
+          <p class="text-gray-700 mb-4">${post.excerpt}</p>
+          <a href="posts/${post.slug}.html" class="text-blue-600 hover:underline font-semibold">Read Full Article →</a>
+        </article>
+      `).join('');
+
+      if (page === 1) {
+        container.innerHTML = html;
+      } else {
+        container.innerHTML += html;
+      }
+
+      // Update load more button
+      const totalPages = Math.ceil(blogPosts.length / postsPerPage);
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const noMorePosts = document.getElementById('no-more-posts');
+
+      if (page >= totalPages) {
+        loadMoreBtn.style.display = 'none';
+        noMorePosts.style.display = 'block';
+      } else {
+        loadMoreBtn.style.display = 'block';
+        noMorePosts.style.display = 'none';
+      }
+    }
+
+    // Load more posts
+    function loadMorePosts() {
+      currentPage++;
+      renderBlogPosts(currentPage);
+      window.scrollTo({ top: document.getElementById('blog-posts').offsetTop, behavior: 'smooth' });
+    }
+
+    // Handle subscribe
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const email = event.target.querySelector('input[type="email"]').value;
+      alert(`Thank you for subscribing with ${email}! You'll receive updates about new blog posts.`);
+      event.target.reset();
+    }
+
+    // Initial render
+    renderBlogPosts();
+  </script>
+</body>
+</html>
+
